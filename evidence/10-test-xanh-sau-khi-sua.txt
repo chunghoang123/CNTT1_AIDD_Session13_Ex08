@@ -1,0 +1,49 @@
+﻿$ npm test (sau khi sửa server/index.js)
+exit=0
+
+> test
+> node --test
+
+Γû╢ Booking API
+  Γ£ö creates a single booking and reflects it in bookings and room availability (51.6636ms)
+  Γ£ö rejects invalid booking payloads with 400 (28.6918ms)
+  Γ£ö rejects overlapping bookings in the same room but allows adjacent slots and other rooms (51.0751ms)
+  Γ£ö handles weekly recurring bookings and validation (17.1103ms)
+  Γ£ö cancels a booking by status and frees the slot for re-booking (61.4061ms)
+  Γ£ö cancels following occurrences in a weekly series (58.0858ms)
+  Γ£ö returns 404 when cancelling a non-existent booking (15.2678ms)
+  Γ£ö (1) allows cancelling a booking that starts in the future (45.5509ms)
+  Γ£ö (2) rejects cancelling a booking that has already started or passed with 409 and Vietnamese message, keeping status booked (93.8662ms)
+  Γ£ö (3) cancelling following occurrences only cancels unstarted occurrences (61.7373ms)
+  Γ£ö returns 404 when rescheduling a non-existent booking (15.3266ms)
+  Γ£ö rejects invalid time ranges when rescheduling with 400 (97.2223ms)
+  Γ£ö rejects rescheduling a cancelled booking with 409 and keeps original times (27.8594ms)
+  Γ£ö rejects rescheduling a past or ongoing booking with 409 and keeps original times (109.493ms)
+  Γ£ö detects a weekly series clashing with an existing booking in a later week and only creates the free weeks when confirmed (93.4882ms)
+Γ£ö Booking API (1061.9429ms)
+Γû╢ date helpers
+  Γ£ö formatDateVN converts YYYY-MM-DD to DD/MM/YYYY (1.4004ms)
+  Γ£ö formatDateVN handles empty or non-ISO values gracefully (0.2498ms)
+  Γ£ö addDaysISO adds days across month and year boundaries (1.1314ms)
+  Γ£ö generateWeeklyDates returns weekly ISO dates for the given week count (1.1901ms)
+  Γ£ö isBookingNotStarted checks future date and same-day start time (0.2325ms)
+  Γ£ö isValidTimeRange validates HH:MM format and endTime > startTime (0.2595ms)
+  Γ£ö reads the current time as Vietnam time on any machine (0.2379ms)
+Γ£ö date helpers (7.3267ms)
+Γû╢ Booking API safety
+  Γ£ö answers 400 and stays alive on broken JSON (36.6848ms)
+  Γ£ö rejects a title made of spaces only (5.4695ms)
+  Γ£ö rejects a date that does not exist (4.6531ms)
+  Γ£ö rejects a room that does not exist (4.2019ms)
+  Γ£ö moves a booking to a free time (32.3544ms)
+  Γ£ö refuses to move a booking onto another one (56.275ms)
+Γ£ö Booking API safety (366.7693ms)
+Γä╣ tests 28
+Γä╣ suites 3
+Γä╣ pass 28
+Γä╣ fail 0
+Γä╣ cancelled 0
+Γä╣ skipped 0
+Γä╣ todo 0
+Γä╣ duration_ms 1183.9751
+

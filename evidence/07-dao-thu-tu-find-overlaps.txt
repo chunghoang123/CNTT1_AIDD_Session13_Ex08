@@ -1,0 +1,9 @@
+﻿Lệnh: node scripts/find-overlaps.js
+DB_PATH=C:\Users\chung\AppData\Local\Temp\opencode\s13\ex08-reversed.db (đặt lịch lặp trước, lịch lẻ sau)
+exit=0
+ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+Γöé (index) Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+0 overlapping pair(s)
+

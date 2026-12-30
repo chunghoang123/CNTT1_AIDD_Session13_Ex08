@@ -1,0 +1,69 @@
+﻿$ npm test (sau khi thêm test, trước khi sửa code)
+exit=1
+
+> test
+> node --test
+
+Γû╢ Booking API
+  Γ£ö creates a single booking and reflects it in bookings and room availability (39.9919ms)
+  Γ£ö rejects invalid booking payloads with 400 (45.3065ms)
+  Γ£ö rejects overlapping bookings in the same room but allows adjacent slots and other rooms (31.0279ms)
+  Γ£ö handles weekly recurring bookings and validation (16.2577ms)
+  Γ£ö cancels a booking by status and frees the slot for re-booking (60.8308ms)
+  Γ£ö cancels following occurrences in a weekly series (42.6007ms)
+  Γ£ö returns 404 when cancelling a non-existent booking (3.0394ms)
+  Γ£ö (1) allows cancelling a booking that starts in the future (43.5428ms)
+  Γ£ö (2) rejects cancelling a booking that has already started or passed with 409 and Vietnamese message, keeping status booked (94.7109ms)
+  Γ£ö (3) cancelling following occurrences only cancels unstarted occurrences (63.0416ms)
+  Γ£ö returns 404 when rescheduling a non-existent booking (15.3501ms)
+  Γ£ö rejects invalid time ranges when rescheduling with 400 (93.7956ms)
+  Γ£ö rejects rescheduling a cancelled booking with 409 and keeps original times (62.4229ms)
+  Γ£ö rejects rescheduling a past or ongoing booking with 409 and keeps original times (77.3648ms)
+  Γ£û detects a weekly series clashing with an existing booking in a later week and only creates the free weeks when confirmed (36.2306ms)
+Γ£û Booking API (966.8567ms)
+Γû╢ date helpers
+  Γ£ö formatDateVN converts YYYY-MM-DD to DD/MM/YYYY (1.2653ms)
+  Γ£ö formatDateVN handles empty or non-ISO values gracefully (0.2528ms)
+  Γ£ö addDaysISO adds days across month and year boundaries (1.2882ms)
+  Γ£ö generateWeeklyDates returns weekly ISO dates for the given week count (1.1851ms)
+  Γ£ö isBookingNotStarted checks future date and same-day start time (0.2501ms)
+  Γ£ö isValidTimeRange validates HH:MM format and endTime > startTime (0.2837ms)
+  Γ£ö reads the current time as Vietnam time on any machine (0.2544ms)
+Γ£ö date helpers (7.2819ms)
+Γû╢ Booking API safety
+  Γ£ö answers 400 and stays alive on broken JSON (34.1509ms)
+  Γ£ö rejects a title made of spaces only (4.3645ms)
+  Γ£ö rejects a date that does not exist (6.2368ms)
+  Γ£ö rejects a room that does not exist (14.7262ms)
+  Γ£ö moves a booking to a free time (54.1725ms)
+  Γ£ö refuses to move a booking onto another one (42.3501ms)
+Γ£ö Booking API safety (448.4225ms)
+Γä╣ tests 28
+Γä╣ suites 3
+Γä╣ pass 27
+Γä╣ fail 1
+Γä╣ cancelled 0
+Γä╣ skipped 0
+Γä╣ todo 0
+Γä╣ duration_ms 1139.0089
+
+Γ£û failing tests:
+
+test at tests\booking.api.test.js:589:3
+Γ£û detects a weekly series clashing with an existing booking in a later week and only creates the free weeks when confirmed (36.2306ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 409
+  
+      at TestContext.<anonymous> (file:///C:/Users/chung/OneDrive/Desktop/RIkkei/AI-Driven/session13/ex08/app/tests/booking.api.test.js:618:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
