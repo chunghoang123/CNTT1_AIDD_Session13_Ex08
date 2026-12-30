@@ -585,4 +585,60 @@ describe('Booking API', () => {
       assert.equal(after.endTime, target.endTime);
     }
   });
+
+  it('detects a weekly series clashing with an existing booking in a later week and only creates the free weeks when confirmed', async () => {
+    const singleRes = await api('/api/bookings', {
+      method: 'POST',
+      body: JSON.stringify({
+        roomId: 1,
+        owner: 'Minh',
+        title: 'Lịch lẻ tuần sau',
+        date: '2031-06-16',
+        startTime: '09:00',
+        endTime: '10:00',
+      }),
+    });
+    assert.equal(singleRes.status, 201);
+
+    const seriesPayload = {
+      roomId: 1,
+      owner: 'Hà',
+      title: 'Lịch lặp trùng tuần sau',
+      date: '2031-06-02',
+      startTime: '09:00',
+      endTime: '10:00',
+      repeatWeekly: true,
+      weeks: 3,
+    };
+
+    const partial = await api('/api/bookings', {
+      method: 'POST',
+      body: JSON.stringify(seriesPayload),
+    });
+    assert.equal(partial.status, 409);
+    assert.equal(partial.body.partialConflict, true);
+    assert.deepEqual(partial.body.conflictDates, ['2031-06-16']);
+    assert.deepEqual(partial.body.availableDates, ['2031-06-02', '2031-06-09']);
+
+    const beforeConfirm = (await api('/api/bookings?owner=Hà')).body.filter(
+      (b) => b.title === seriesPayload.title,
+    );
+    assert.equal(beforeConfirm.length, 0);
+
+    const confirmed = await api('/api/bookings', {
+      method: 'POST',
+      body: JSON.stringify({...seriesPayload, skipConflicts: true}),
+    });
+    assert.equal(confirmed.status, 201);
+    assert.equal(confirmed.body.createdCount, 2);
+    assert.deepEqual(confirmed.body.dates, ['2031-06-02', '2031-06-09']);
+
+    const created = (await api('/api/bookings?owner=Hà')).body.filter(
+      (b) => b.title === seriesPayload.title,
+    );
+    assert.deepEqual(created.map((b) => b.date).sort(), ['2031-06-02', '2031-06-09']);
+
+    const roomOnClashDate = (await api('/api/rooms?date=2031-06-16')).body.find((r) => r.id === 1);
+    assert.deepEqual(roomOnClashDate.bookedSlots, [{startTime: '09:00', endTime: '10:00'}]);
+  });
 });
